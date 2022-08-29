@@ -1,0 +1,36 @@
+version: "3.7"
+services:
+  postgres:
+    image: postgis/postgis:13-master
+    environment:
+      - POSTGRES_DB=vwallet
+      - POSTGRES_USER=vwallet
+      - POSTGRES_PASSWORD=vwallet
+    ports:
+      - "4432:5432"
+    volumes:
+      - ./app-volume/postgres:/var/lib/postgresql/data/
+
+  vwallet:
+    build:
+      context: ./vWalletApp
+    container_name: vwallet
+    ports:
+      - "3000:3000"
+    links:
+      - postgres
+    depends_on:
+      - postgres
+    volumes:
+      - ./vWalletApp:/opt/app
+    command:
+      sh -c "rails s -b 127.0.0.1"
+
+  nginx:
+    build: ./nginx
+    ports:
+      - "8020:8020"
+    depends_on:
+      - vwallet
+       
+

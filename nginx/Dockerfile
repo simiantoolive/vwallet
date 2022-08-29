@@ -1,0 +1,7 @@
+# Dockerfile
+
+FROM nginx:latest
+COPY nginx.conf /etc/nginx/conf.d/nginx.conf
+EXPOSE 8020
+STOPSIGNAL SIGTERM
+CMD ["nginx", "-g", "daemon off;"]
