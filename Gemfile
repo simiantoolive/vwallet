@@ -46,3 +46,5 @@ group :development do
   # gem "spring"
 end
 
+gem "graphql"
+gem "graphiql-rails", github: "rmosolgo/graphiql-rails", group: :development
